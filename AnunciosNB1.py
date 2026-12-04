@@ -52,12 +52,15 @@ class AnunciosNB1(ttk.Frame):
     def seleccionar_Marca(self, event=None):
         marca_seleccionada = self.marcaCombobox.get()
         id_marca = None
+
         for marca in self.marcas:
             if marca[1] == marca_seleccionada:
                 id_marca = marca[0]
                 break
+
         if id_marca is None:
             return
+
         self.modelos = bd.leer_modelos_marca(id_marca)
         self.modeloCombobox['values'] = [modelo[1] for modelo in self.modelos]
         self.modeloCombobox.config(state="readonly")

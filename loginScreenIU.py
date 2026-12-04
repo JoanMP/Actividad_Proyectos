@@ -10,44 +10,51 @@ class LoginScreen(ttk.Frame):
         super().__init__(parent)
         self.parent = parent
 
-        self.parent.geometry("500x300+700+400")
+        self.parent.geometry("450x250+700+400")
         self.pack(fill="both", expand=True)
 
+        estilo = ttk.Style()
+        estilo.configure("Login.TFrame", background="#E1F2F2")
+        self.configure(style="Login.TFrame")
+
         filaInfo = bd.leer_datos_empresa()
-        self.infoEmpresa = filaInfo["informacion_empresa"]
         nombreEmpresa = filaInfo["nombre_empresa"]
         self.parent.title(nombreEmpresa + " - Inicio de sesión")
 
         self.crearCampos()
 
     def crearCampos(self):
-        self.etiquetaTitulo = ttk.Label(self, text="CazaChollos Motor S.L.", font=("Segoe UI", 16, "bold"))
+        self.etiquetaTitulo = tk.Label(self, text="CazaChollos Motor S.L.", bg ="#E1F2F2" ,font=("Segoe UI", 16, "bold"))
         self.etiquetaTitulo.pack(side="top", padx=10, pady=10)
 
-
-        ttk.Label(self, text=self.infoEmpresa).pack(pady=10)
-
         # Etiqueta y campo de entrada para el nombre de usuario
-        ttk.Label(self, text="Nombre de usuario:").pack(pady=(10,2))
-        self.username_entry = ttk.Entry(self)
-        self.username_entry.pack(pady=(2,10))
+        self.etiquetaUsuario = tk.Label(self, text="Nombre de usuario:",bg ="#E1F2F2" )
+        self.etiquetaUsuario.pack(pady=(10,2))
 
-        self.username_entry.insert(0, "admin_chollos")  # para ahorrar tiempo durante testeo
+        self.entradaUsuario = ttk.Entry(self)
+        self.entradaUsuario.pack(pady=(2,10))
+
+        ###### para ahorrar tiempo durante testeo
+        self.entradaUsuario.insert(0, "admin_chollos")
+        #####
 
         # Etiqueta y campo de entrada para la contraseña
-        ttk.Label(self, text="Contraseña:").pack(pady=(10,2))
-        self.password_entry = ttk.Entry(self, show="*")
-        self.password_entry.pack(pady=(2,10))
+        self.etiquetaContra = tk.Label(self, text="Contraseña:", bg ="#E1F2F2")
+        self.etiquetaContra.pack(pady=(10,2))
+        self.entradaContra = ttk.Entry(self, show="*")
+        self.entradaContra.pack(pady=(2,10))
 
-        self.password_entry.insert(0, "Clave0") #para ahorrar tiempo durante testeo
+        ###### para ahorrar tiempo durante testeo
+        self.entradaContra.insert(0, "Clave0")
+        #####
 
         # Botón de inicio de sesión
-        login_button = ttk.Button(self, text="Iniciar sesión", command=self.login)
+        login_button = tk.Button(self, text="Iniciar sesión", command= self.login, bg ="#E1F2F2" )
         login_button.pack(pady=10)
 
     def login(self):
-        username = self.username_entry.get().strip()
-        password = self.password_entry.get()
+        username = self.entradaUsuario.get().strip()
+        password = self.entradaContra.get()
 
         if not username or not password:
             messagebox.showwarning("Aviso", "Introduce nombre de usuario y contraseña.")
@@ -56,9 +63,7 @@ class LoginScreen(ttk.Frame):
         user = bd.loginUsuario(username, password)
 
         if user:
-            #messagebox.showinfo("Éxito", "Bienvenido, " + user.nombre_de_usuario + "!")
-            # Aquí puedes agregar la lógica para abrir la ventana principal de la aplicación
-            # Por ejemplo: self.parent.destroy() y abrir otra ventana.
+
             self.destroy()
             mainWindowIU.MainWindow(self.parent, user)
 
@@ -66,4 +71,4 @@ class LoginScreen(ttk.Frame):
         else:
             messagebox.showerror("Error", "Nombre de usuario o contraseña incorrectos.")
             # Limpiar los campos de entrada
-            self.password_entry.delete(0, tk.END)
+            self.entradaContra.delete(0, tk.END)
