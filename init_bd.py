@@ -3,8 +3,10 @@ import sqlite3
 #YYYY-MM-DD HH:MM:SS formato que debo seguir para recordarlo
 #primero obtenemos el path del directorio a partir del path del archivo
 RUTA_BD = Path(__file__).resolve().parent / "cazachollos.db"
+
+
 #asignamos string multilinea con el script SQL a la variable SQL_TABLAS
-SQL_TABLAS = """
+Script_tablas_SQL = """
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS Marca (
@@ -104,7 +106,7 @@ def crear_BD():
         return
     conexion = sqlite3.connect(RUTA_BD)     #conectamos a la ruta de la bd
     try:    #ejecutamos el script SQL para crear las tablas
-        conexion.executescript(SQL_TABLAS)
+        conexion.executescript(Script_tablas_SQL)
         conexion.commit()
     finally:
         conexion.close()

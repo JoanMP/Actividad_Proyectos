@@ -1,11 +1,12 @@
-# This is a sample Python script.
-import init_db
+from tkinter import ttk, messagebox
+import tkinter as tk
+import bd
+import init_bd
+import loginScreenIU
 
 
-
-# Press the green button in the gutter to run the script.
 if __name__ == '__main__':
-    init_db.crear_BD()
+    ventana = tk.Tk()
+    loginScreenIU.LoginScreen(ventana)
+    ventana.mainloop()
 
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
