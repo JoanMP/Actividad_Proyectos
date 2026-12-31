@@ -3,8 +3,13 @@ from tkinter import ttk
 
 import AdminNB2
 import AnunciosNB1
+import ChollosNB2
 import FavoritosNB4
 import bd
+import AdminNB1
+import GraficaNB3
+
+
 #from anuncios_tab import AnunciosTab
 
 
@@ -18,6 +23,9 @@ class MainWindow(ttk.Frame):
         self.nombreEmpresa = self.datosEmpresa["nombre_empresa"]
         self.campoTexto = self.datosEmpresa["informacion_empresa"]
         self.direccion = self.datosEmpresa["direccion"]
+        self.cif = self.datosEmpresa["cif_empresa"]
+        self.telefono = self.datosEmpresa["telefono"]
+        self.email = self.datosEmpresa["email"]
 
 
         self.parent.title(self.nombreEmpresa)
@@ -39,7 +47,13 @@ class MainWindow(ttk.Frame):
         self.etiquetaNombre.pack(anchor="w")
 
         self.etiquetaDireccion = ttk.Label(frameIzquierdo, text=self.direccion)
-        self.etiquetaDireccion.pack(anchor="w", expand= True)
+        self.etiquetaDireccion.pack(anchor="w")
+
+        self.etiquetaContacto = ttk.Label(
+            frameIzquierdo,
+            text=f"CIF: {self.cif or ''}  |  Tel: {self.telefono or ''}  |  Email: {self.email or ''}",
+        )
+        self.etiquetaContacto.pack(anchor="w")
 
 
         self.etiquetaTexto = ttk.Label(frameZonaSuperior, text=self.campoTexto)
@@ -62,11 +76,11 @@ class MainWindow(ttk.Frame):
         self.notebook.pack(fill="both", expand=True)
 
         self.anunciosNB = AnunciosNB1.AnunciosNB1(self.notebook, self.usuario)
-        self.chollosNB = ttk.Frame(self.notebook, padding=10)
-        self.graficaNB = ttk.Frame(self.notebook, padding=10)
+        self.chollosNB = ChollosNB2.ChollosNB2(self.notebook, self.usuario)
+        self.graficaNB = GraficaNB3.GraficaNB3(self.notebook, self.usuario)
         self.favoritosNB = FavoritosNB4.FavoritosNB4(self.notebook, self.usuario)
-        self.adminNB1 = ttk.Frame(self.notebook, padding=10)
-        self.adminNB2 = AdminNB2.AdminNB2(self.notebook, self)
+        self.adminNB1 = AdminNB1.AdminNB1(self.notebook, self.usuario, self)
+        self.adminNB2 = AdminNB2.AdminNB2(self.notebook, self.usuario, self)
 
         self.notebook.add(self.anunciosNB, text="Anuncios")
         self.notebook.add(self.chollosNB, text="Chollos")
@@ -91,8 +105,12 @@ class MainWindow(ttk.Frame):
         self.nombreEmpresa = datos["nombre_empresa"]
         self.campoTexto = datos["informacion_empresa"]
         self.direccion= datos["direccion"]
+        self.cif = datos["cif_empresa"]
+        self.telefono = datos["telefono"]
+        self.email = datos["email"]
 
         self.etiquetaNombre.config(text=self.nombreEmpresa)
         self.parent.title(self.nombreEmpresa)
         self.etiquetaTexto.config(text=self.campoTexto)
         self.etiquetaDireccion.config(text=self.direccion)
+        self.etiquetaContacto.config(text=f"CIF: {self.cif or ''}  |  Tel: {self.telefono or ''}  |  Email: {self.email or ''}")

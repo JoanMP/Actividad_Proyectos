@@ -18,13 +18,13 @@ class LoginScreen(ttk.Frame):
         self.configure(style="Login.TFrame")
 
         filaInfo = bd.leer_datos_empresa()
-        nombreEmpresa = filaInfo["nombre_empresa"]
-        self.parent.title(nombreEmpresa + " - Inicio de sesión")
+        self.nombreEmpresa = filaInfo["nombre_empresa"]
+        self.parent.title(self.nombreEmpresa + " - Inicio de sesión")
 
         self.crearCampos()
 
     def crearCampos(self):
-        self.etiquetaTitulo = tk.Label(self, text="CazaChollos Motor S.L.", bg ="#E1F2F2" ,font=("Segoe UI", 16, "bold"))
+        self.etiquetaTitulo = tk.Label(self, text=self.nombreEmpresa, bg ="#E1F2F2" ,font=("Segoe UI", 16, "bold"))
         self.etiquetaTitulo.pack(side="top", padx=10, pady=10)
 
         # Etiqueta y campo de entrada para el nombre de usuario

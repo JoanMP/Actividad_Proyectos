@@ -1,6 +1,5 @@
 from pathlib import Path
 import sqlite3
-#YYYY-MM-DD HH:MM:SS formato que debo seguir para recordarlo
 #primero obtenemos el path del directorio a partir del path del archivo
 RUTA_BD = Path(__file__).resolve().parent / "cazachollos.db"
 

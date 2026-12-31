@@ -10,7 +10,7 @@ class AnunciosNB1(ttk.Frame):
         self.marcas = bd.leer_marcas()
         self.modelos = []
         self.frame = tk.Frame(self, bg="#E1F2F2", bd=1, relief="solid", padx=10, pady=10)
-        self.frame.pack(expand = True, fill = "x", side = "top", pady = 5)
+        self.frame.pack(fill = "x", side = "top", pady = 5)
         self.crear_ComboBoxes()
         self.crear_Botones()
         self.cargar_Marcas()
