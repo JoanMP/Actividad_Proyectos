@@ -1,7 +1,5 @@
-from tkinter import ttk, messagebox
+
 import tkinter as tk
-import bd
-import init_bd
 import loginScreenIU
 
 
